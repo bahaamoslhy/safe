@@ -1,0 +1,447 @@
+:root {
+  --bg-color: #0f172a;
+  --text-color: #f8fafc;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --surface: #1e293b;
+  --overlay: rgba(0, 0, 0, 0.8);
+  --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  /* Prevent selection while tapping */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  overflow: hidden;
+  /* No scrolling */
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  padding: 2rem;
+  text-align: center;
+  background: var(--bg-color);
+}
+
+.view.hidden {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.view.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+/* SETUP VIEW */
+.logo-container {
+  margin-bottom: 3rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.shield-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.5));
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin: 0;
+  background: linear-gradient(to right, #60a5fa, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.instruction {
+  color: #94a3b8;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.btn {
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.3s;
+  width: 100%;
+  max-width: 300px;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border: 1px solid #334155;
+  margin-top: 1rem;
+}
+
+.pin-hint {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+/* COUNTDOWN VIEW */
+.countdown-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+  animation: pulse 1s infinite;
+}
+
+/* ARMED VIEW */
+#view-armed {
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+}
+
+.radar-scan {
+  width: 200px;
+  height: 200px;
+  background: rgba(34, 197, 94, 0.1);
+  border-radius: 50%;
+  position: relative;
+  margin-bottom: 3rem;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
+}
+
+.radar-scan::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent 50%, rgba(34, 197, 94, 0.5) 100%);
+  border-radius: 50%;
+  transform-origin: top left;
+  /* Pivot from center (need offset correction) */
+  /* Actually simpler radar visual: */
+  top: 0;
+  left: 0;
+  animation: scan 2s linear infinite;
+  clip-path: polygon(50% 50%, 100% 0, 100% 0, 0 0, 0 0);
+  /* Just a sector */
+}
+
+/* Better radar animation using border */
+.radar-scan {
+  border: 2px solid var(--success);
+  box-shadow: 0 0 20px var(--success), inset 0 0 20px var(--success);
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.radar-scan::after {
+  display: none;
+}
+
+/* Simplified */
+
+.status-box h2 {
+  color: var(--success);
+  font-size: 2rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ALARM VIEW */
+#view-alarm {
+  background-color: var(--danger);
+  z-index: 100;
+  /* Top most */
+  animation: flash 0.5s infinite;
+}
+
+#view-alarm.flashing-white {
+  background-color: white;
+  color: black;
+}
+
+.alarm-header {
+  margin-bottom: 1rem;
+}
+
+.warning-icon {
+  font-size: 4rem;
+  display: block;
+  animation: shake 0.5s infinite;
+}
+
+.pin-pad {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1.5rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.pin-display {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  height: 20px;
+}
+
+.pin-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid white;
+  transition: background 0.2s;
+}
+
+.pin-dot.filled {
+  background: white;
+}
+
+.grid-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.key {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.key:active {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Animations */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes flash {
+
+  0%,
+  100% {
+    background-color: var(--danger);
+  }
+
+  50% {
+    background-color: #7f1d1d;
+  }
+
+  /* Darker red pulse */
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+
+  30% {
+    transform: translate(3px, 2px) rotate(0deg);
+  }
+
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+
+  60% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+
+  70% {
+    transform: translate(3px, 1px) rotate(-1deg);
+  }
+
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(1px, -2px) rotate(-1deg);
+  }
+}
+
+/* Localization Visibility */
+html:not([lang="ar"]) .ar {
+  display: none;
+}
+
+html[lang="ar"] .en {
+  display: none;
+}
+
+html[lang="ar"] {
+  direction: rtl;
+}
+
+/* Settings Button */
+.settings-trigger {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 20;
+  transition: transform 0.3s;
+}
+
+.settings-trigger:hover {
+  transform: rotate(90deg);
+}
+
+/* Settings View UI */
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.setting-item {
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+html[lang="ar"] .setting-item {
+  text-align: right;
+}
+
+.setting-item label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #94a3b8;
+}
+
+.setting-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.setting-item input[type="password"] {
+  width: 100%;
+  padding: 0.8rem;
+  background: var(--surface);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: white;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+/* Updated ARMED visuals */
+.hint {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 0;
+}

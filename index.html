@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Touch My Phone</title>
+  <!-- Favicon (using an emoji for now or default) -->
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Views will be dynamically toggled or overlaid -->
+
+    <!-- Main Setup View -->
+    <div id="view-setup" class="view active">
+      <div class="settings-trigger" id="btn-settings">⚙️</div>
+      <div class="logo-container">
+        <div class="shield-icon">🛡️</div>
+        <h1 class="en">Don't Touch<br>My Phone</h1>
+        <h1 class="ar">ممنوع اللمس</h1>
+      </div>
+
+      <p class="instruction en">Place your phone on a flat surface.</p>
+      <p class="instruction ar">ضع هاتفك على سطح مستوٍ</p>
+
+      <div class="controls">
+        <button id="btn-activate" class="btn btn-primary">
+          <span class="en">ACTIVATE PROTECTION</span>
+          <span class="ar">تفعيل الحماية</span>
+        </button>
+      </div>
+
+      <div class="pin-hint">
+        <span class="en">Default PIN: 1234</span>
+        <span class="ar">الكود الافتراضي: 1234</span>
+      </div>
+    </div>
+
+    <!-- Countdown View -->
+    <div id="view-countdown" class="view hidden">
+      <div class="countdown-circle">
+        <span id="countdown-number">5</span>
+      </div>
+      <p class="en">System arming in...</p>
+      <p class="ar">سيتم التفعيل خلال...</p>
+      <p class="hint en">Place device down now</p>
+      <p class="hint ar">ضع الهاتف الآن لا تلمسه</p>
+    </div>
+
+    <!-- Armed View -->
+    <div id="view-armed" class="view hidden">
+      <div class="radar-scan"></div>
+      <div class="status-box">
+        <h2 class="en">SYSTEM ARMED</h2>
+        <h2 class="ar">النظام مفعل</h2>
+        <p class="en">Don't move the device!</p>
+        <p class="ar">لا تحرك الهاتف!</p>
+      </div>
+      <button id="btn-deactivate-armed" class="btn btn-secondary">
+        <span class="en">Unlock</span>
+        <span class="ar">إلغاء</span>
+      </button>
+    </div>
+
+    <!-- Alarm / Unlock View -->
+    <div id="view-alarm" class="view hidden">
+      <div class="alarm-header">
+        <span class="warning-icon">🚨</span>
+        <h2 class="en">ALARM TRIGGERED</h2>
+        <h2 class="ar">تم رصد حركة!</h2>
+      </div>
+
+      <div class="pin-pad">
+        <div class="pin-display">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+        <div class="grid-keys">
+          <button class="key" data-num="1">1</button>
+          <button class="key" data-num="2">2</button>
+          <button class="key" data-num="3">3</button>
+          <button class="key" data-num="4">4</button>
+          <button class="key" data-num="5">5</button>
+          <button class="key" data-num="6">6</button>
+          <button class="key" data-num="7">7</button>
+          <button class="key" data-num="8">8</button>
+          <button class="key" data-num="9">9</button>
+          <button class="key" data-num="C">C</button>
+          <button class="key" data-num="0">0</button>
+          <button class="key" data-num="OK">→</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div id="view-settings" class="view hidden">
+      <button class="back-btn" id="btn-settings-back">←</button>
+      <h2 class="en">Settings</h2>
+      <h2 class="ar">الإعدادات</h2>
+
+      <div class="setting-item">
+        <label class="en">Sensitivity</label>
+        <label class="ar">الحساسية</label>
+        <input type="range" id="input-sensitivity" min="1" max="10" value="2">
+      </div>
+
+      <div class="setting-item">
+        <label class="en">New PIN</label>
+        <label class="ar">كود جديد</label>
+        <input type="password" id="input-pin" maxlength="4" placeholder="1234">
+      </div>
+
+      <button id="btn-save-settings" class="btn btn-primary">
+        <span class="en">Save</span>
+        <span class="ar">حفظ</span>
+      </button>
+    </div>
+
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
